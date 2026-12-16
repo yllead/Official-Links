@@ -4,150 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yllead — Walid Ait Miloud</title>
-<meta name="description" content="Walid Ait Miloud — motion designer & 3D artist. Creator of Zellige, a pixel-texture toolkit for After Effects.">
+<meta name="description" content="Walid Ait Miloud — visual designer & motion designer. Creator of Liquid Bubble and Zellige for After Effects.">
+<meta name="theme-color" content="#eeeeee">
+<meta name="color-scheme" content="light">
 
 <!-- Social preview (Open Graph + Twitter) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yllead — Walid Ait Miloud">
-<meta property="og:description" content="Motion designer & 3D artist. Creator of Zellige for After Effects.">
+<meta property="og:description" content="Visual designer & motion designer. Creator of Liquid Bubble and Zellige for After Effects.">
 <meta property="og:url" content="https://yllead.github.io/">
-<meta property="og:image" content="https://yllead.github.io/assets/poster.jpg">
+<meta property="og:image" content="https://yllead.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yllead — Walid Ait Miloud">
-<meta name="twitter:description" content="Motion designer & 3D artist. Creator of Zellige for After Effects.">
-<meta name="twitter:image" content="https://yllead.github.io/assets/poster.jpg">
+<meta name="twitter:description" content="Visual designer & motion designer. Creator of Liquid Bubble and Zellige for After Effects.">
+<meta name="twitter:image" content="https://yllead.github.io/assets/og.jpg">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* Same palette as the Framer portfolio */
   :root {
-    --bg:       #1c1c1e;
-    --surface:  #242426;
-    --surface2: #2c2c2e;
-    --border:   rgba(237,237,237,0.08);
-    --text:     #ededed;
-    --muted:    rgba(237,237,237,0.42);
-    --hint:     rgba(237,237,237,0.10);
-    --accent:   #d4f000;               /* Zellige brand accent — one green, everywhere */
-    --radius:   14px;
+    --bg:      #eeeeee;               /* gray-white — matches the logo video's backdrop exactly */
+    --ink:     #1c1c20;               /* dark grey, "a little bit up" from black */
+    --ink-2:   rgba(28,28,32,0.64);
+    --line:    rgba(28,28,32,0.14);
+    --on-dark: #f1f1f3;               /* gray-white, "a little bit down" from white */
+    --on-dark-2: rgba(241,241,243,0.55);
+    --ease: cubic-bezier(0.25,0.51,0.56,1);  /* Framer text-effect curve */
   }
 
   html, body {
-    min-height: 100vh;
-    background: #141414;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
   }
 
-  #bg-poster {
-    position: fixed;
-    inset: 0;
-    background: url('assets/poster.jpg') center/cover no-repeat;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  #bg-video {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.52);
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .wrap {
-    position: relative;
-    z-index: 3;
+  .page {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 20px;
-  }
-
-  /* ── CARD ── */
-  .card {
+    min-height: 100svh;
     width: 100%;
-    max-width: 400px;
-    background: rgba(28,28,30,0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 36px 28px 28px;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 16px 32px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    opacity: 0;
-    transform: translateY(16px);
-    animation: rise 0.65s cubic-bezier(0.22,1,0.36,1) 0.08s forwards;
-  }
-
-  @keyframes rise {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── AVATAR ── */
-  .avatar {
-    width: 76px;
-    height: 76px;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    margin-bottom: 16px;
-    flex-shrink: 0;
+    text-align: center;
   }
 
-  .avatar img {
+  /* ── LOGO INTRO (flower opens, petals fall, logo stays) ── */
+  .logo {
+    width: min(300px, 72vw);
+    aspect-ratio: 1;
+    margin-bottom: -18px;            /* the video has generous empty space below the mark */
+  }
+  .logo video {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    background: var(--bg);
+    cursor: pointer;                 /* click to replay */
   }
 
-  /* ── NAME + BIO ── */
-  .name {
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--text);
+  /* ── HEADER TEXT ── */
+  .role {
+    font-size: 15px;
+    font-weight: 400;
     margin-bottom: 10px;
   }
 
-  .bio {
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--muted);
-    text-align: center;
-    line-height: 1.65;
-    margin-bottom: 28px;
-    max-width: 310px;
+  .title {
+    font-size: clamp(64px, 21vw, 104px);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-right: 0.06em;           /* optically re-centre after negative tracking */
   }
-  .bio strong { color: var(--text); font-weight: 400; }
 
-  /* ── DIVIDER ── */
-  .divider {
-    width: 100%;
-    height: 1px;
-    background: var(--border);
-    margin-bottom: 20px;
+  .bio {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 380px;
+    margin-bottom: 30px;
   }
 
   /* ── LINKS ── */
@@ -155,300 +104,205 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
   }
 
-  .link {
+  /* Product rows — dark grey, like the portfolio's buttons */
+  .row {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 13px 15px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    gap: 14px;
+    padding: 14px 16px 14px 14px;
+    background: var(--ink);
+    color: var(--on-dark);
+    border-radius: 18px;
     text-decoration: none;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    transition: background 0.16s, border-color 0.16s, transform 0.16s;
-    position: relative;
+    text-align: left;
+    transition: transform 0.25s cubic-bezier(0.25,0.1,0.25,1), box-shadow 0.25s;
   }
+  .row:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 28px -12px rgba(15,15,15,0.45);
+  }
+  .row:active { transform: scale(0.99); }
 
-  .link::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 40%, rgba(237,237,237,0.035) 100%);
-    opacity: 0;
-    transition: opacity 0.2s;
-    border-radius: inherit;
-  }
-
-  .link:hover {
-    background: #313133;
-    border-color: rgba(237,237,237,0.13);
-  }
-
-  .link:hover::before { opacity: 1; }
-  .link:active { transform: scale(0.985); }
-
-  .link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* ── FEATURED — ZELLIGE (green) ── */
-  .link.featured {
-    background: #262708;
-    border-color: rgba(212,240,0,0.25);
-    padding: 15px;
-  }
-  .link.featured::before {
-    background: linear-gradient(110deg, transparent 40%, rgba(212,240,0,0.06) 100%);
-  }
-  .link.featured:hover {
-    background: #2b2c0a;
-    border-color: rgba(212,240,0,0.45);
-  }
-  .link.featured .link-icon {
-    background: rgba(212,240,0,0.12);
-  }
-  .link.featured .link-icon .square {
-    width: 14px;
-    height: 14px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-  .link.featured .link-label {
-    color: var(--accent);
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-  .link.featured .link-sub {
-    color: rgba(237,237,237,0.55);
-  }
-
-  /* ── FEATURED — LIQUID BUBBLE (violet + pink, sampled from the plug-in's icon) ── */
-  .link.bubble {
-    background: #1b1440;
-    border-color: rgba(164,132,255,0.32);
-    padding: 15px;
-  }
-  .link.bubble::before {
-    background: linear-gradient(110deg, transparent 40%, rgba(249,149,255,0.08) 100%);
-  }
-  .link.bubble:hover {
-    background: #221a50;
-    border-color: rgba(249,149,255,0.5);
-  }
-  .link.bubble:focus-visible { outline-color: #f995ff; }
-  /* Icon art has a white backdrop — crop to the bubble itself */
-  .link.bubble .link-icon {
-    background: none;
-    border-radius: 50%;
-    overflow: hidden;
-  }
-  .link.bubble .link-icon img {
-    width: 120%;
-    height: 120%;
-    flex-shrink: 0;
-    object-fit: cover;
-  }
-  .link.bubble .link-label {
-    align-self: flex-start;
-    background: linear-gradient(90deg, #a484ff, #f995ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-  .link.bubble .link-sub {
-    color: rgba(237,237,237,0.55);
-  }
-  .link.bubble .badge {
-    background: linear-gradient(90deg, #a484ff, #f995ff);
-  }
-
-  .badge {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #141414;
-    background: var(--accent);
-    padding: 3px 8px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  .link-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: var(--hint);
+  .row-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: rgba(237,237,237,0.08);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    user-select: none;
-    -webkit-user-select: none;
+    overflow: hidden;
   }
 
-  .link-icon svg {
+  .row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .row-label { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .row-sub { font-size: 12.5px; color: var(--on-dark-2); line-height: 1.35; }
+
+  .row-end { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .arrow { font-size: 15px; color: var(--on-dark-2); transition: transform 0.25s, color 0.25s; }
+  .row:hover .arrow { transform: translate(2px,-2px); color: var(--on-dark); }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: var(--on-dark);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  /* Liquid Bubble — logo art is pre-blended onto the card colour, so it has no visible tile */
+  .bubble .row-icon { background: var(--ink); }
+  .bubble .row-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Zellige — a plain square */
+  .zellige .square {
     width: 15px;
     height: 15px;
-    fill: var(--text);
-    pointer-events: none;
-  }
-  .link-icon img {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    pointer-events: none;
+    background: var(--on-dark);
+    border-radius: 2px;
   }
 
-  .link-body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .link-label { font-size: 13.5px; font-weight: 400; }
-  .link-sub { font-size: 11px; color: var(--muted); }
+  /* Social pills — outlined, fill dark on hover */
+  .socials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .pill svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+  .pill:hover {
+    background: var(--ink);
+    color: var(--on-dark);
+    border-color: var(--ink);
+    transform: scale(1.04);
+  }
+  .pill:active { transform: scale(0.98); }
 
-  /* ── FOOTER ── */
+  .row:focus-visible, .pill:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
   .foot {
-    margin-top: 20px;
-    font-size: 11px;
-    color: rgba(237,237,237,0.18);
-    letter-spacing: 0.03em;
+    margin-top: 28px;
+    font-size: 12px;
+    color: rgba(28,28,32,0.4);
+  }
+
+  /* ── REVEAL — same move as the Framer hero: rise 45px out of a 10px blur ── */
+  .reveal {
     opacity: 0;
-    animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) 0.45s forwards;
+    transform: translateY(45px);
+    filter: blur(10px);
+    animation: reveal 0.6s var(--ease) forwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.08s);
+  }
+  @keyframes reveal {
+    to { opacity: 1; transform: none; filter: blur(0); }
   }
 
-  /* Motion off for users who ask for it (video stays — it's the page background) */
-  @media (prefers-reduced-motion: reduce) {
-    .card, .foot { animation: none; opacity: 1; transform: none; }
-    .link, .link::before { transition: none; }
+  @media (max-width: 380px) {
+    .row { gap: 12px; padding: 12px 14px 12px 12px; }
+    .row-icon { width: 38px; height: 38px; }
+    .row-label { font-size: 14px; }
+    .row-sub { font-size: 12px; }
+    .badge { display: none; }
   }
-
-  @media (max-width: 480px) {
-    /* No overflow:hidden here — short screens must still scroll to the links */
-    .wrap { padding: 28px 16px; }
-
-    .card {
-      padding: 24px 18px 20px;
-      border-radius: 18px;
-      max-width: 100%;
-    }
-
-    .avatar { width: 58px; height: 58px; margin-bottom: 12px; }
-    .name { font-size: 15px; margin-bottom: 8px; }
-    .bio { font-size: 12px; margin-bottom: 18px; line-height: 1.55; }
-    .divider { margin-bottom: 14px; }
-    .links { gap: 7px; }
-
-    .link { padding: 11px 13px; gap: 11px; }
-    .link.featured, .link.bubble { padding: 13px; }
-
-    .link-icon { width: 30px; height: 30px; border-radius: 8px; }
-    .link-icon svg { width: 13px; height: 13px; }
-    .link-icon img { width: 19px; height: 19px; }
-    .link.featured .link-icon .square { width: 12px; height: 12px; }
-
-    .link-label { font-size: 12.5px; }
-    .link-sub { font-size: 10.5px; }
-    .badge { font-size: 9px; padding: 2px 7px; }
-  }
-
 </style>
 </head>
 <body>
-<div id="bg-poster"></div>
-<video id="bg-video" src="assets/Bgvid.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-<script>
-  // Some browsers stall muted autoplay — force it, retry on first interaction,
-  // and surface load failures so a missing/mis-cased file isn't a silent bug.
-  const v = document.getElementById('bg-video');
-  const tryPlay = () => v.play().catch(() => {});
-  tryPlay();
-  document.addEventListener('pointerdown', tryPlay, { once: true });
-  v.addEventListener('error', () => {
-    console.error('bg-video failed to load:', v.currentSrc || v.src, v.error);
-  });
-</script>
-<div class="wrap">
-  <div class="card">
+<main class="page">
 
-    <div class="avatar">
-      <img src="assets/favicon.png" alt="Yllead logo">
-    </div>
-
-    <p class="name">yllead</p>
-
-    <p class="bio">
-      I'm Walid Ait Miloud — a visual designer working across motion graphics and 3D. I work under the name Yllead, with a focus on work that's precise, purposeful, and visually clear.
-    </p>
-
-    <div class="divider"></div>
-
-    <!-- ══════════════════════════════════════════════
-         LINKS — edit href / label / sub freely.
-         To remove: delete the <a> block.
-         To add: duplicate an <a> block.
-    ══════════════════════════════════════════════ -->
-    <div class="links">
-
-      <!-- LIQUID BUBBLE — newest, first -->
-      <a href="https://yllead.gumroad.com/l/sjqjx/LiquidBubble20" class="link bubble" target="_blank" rel="noopener">
-        <span class="link-icon">
-          <img src="assets/liquid-bubble.png" alt="">
-        </span>
-        <span class="link-body">
-          <span class="link-label">Liquid Bubble for After Effects</span>
-          <span class="link-sub">Liquid bubble effect, available on Gumroad</span>
-        </span>
-        <span class="badge">New</span>
-      </a>
-
-      <!-- ZELLIGE -->
-      <a href="https://yllead.gumroad.com/l/ZELLIGEplugin" class="link featured" target="_blank" rel="noopener">
-        <span class="link-icon">
-          <span class="square"></span>
-        </span>
-        <span class="link-body">
-          <span class="link-label">Zellige for After Effects</span>
-          <span class="link-sub">Turn any footage into pixel-texture animation</span>
-        </span>
-        <span class="badge">v2.0</span>
-      </a>
-
-      <!-- INSTAGRAM -->
-      <a href="https://www.instagram.com/yllead" class="link" target="_blank" rel="noopener">
-        <span class="link-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-          </svg>
-        </span>
-        <span class="link-body">
-          <span class="link-label">Instagram</span>
-          <span class="link-sub">Motion work &amp; visual experiments</span>
-        </span>
-      </a>
-
-      <!-- YOUTUBE -->
-      <a href="https://www.youtube.com/@Yllead" class="link" target="_blank" rel="noopener">
-        <span class="link-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </span>
-        <span class="link-body">
-          <span class="link-label">YouTube</span>
-          <span class="link-sub">Tutorials &amp; breakdowns</span>
-        </span>
-      </a>
-
-    </div>
+  <div class="logo">
+    <!-- AV1 is ~40% smaller at the same quality; browsers without AV1 take the MP4 -->
+    <video id="intro" autoplay muted playsinline preload="auto" aria-label="Yllead logo" title="Replay">
+      <source src="assets/logo-intro-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+      <source src="assets/logo-intro.mp4" type="video/mp4">
+    </video>
   </div>
 
-</div>
+  <p class="role reveal" style="--i:0">Visual Designer · Motion Designer</p>
+  <h1 class="title reveal" style="--i:1">Yllead</h1>
+  <p class="bio reveal" style="--i:2">
+    I'm Walid Ait Miloud — a visual designer working across motion graphics and 3D, focused on work that's precise, purposeful, and visually clear.
+  </p>
+
+  <!-- ══════════════════════════════════════════════
+       LINKS — edit href / label / sub freely.
+       To remove: delete the <a> block.
+       To add: duplicate an <a> block.
+  ══════════════════════════════════════════════ -->
+  <nav class="links">
+
+    <!-- LIQUID BUBBLE — newest, first -->
+    <a href="https://yllead.gumroad.com/l/sjqjx/LiquidBubble20" class="row bubble reveal" style="--i:3" target="_blank" rel="noopener">
+      <span class="row-icon"><img src="assets/liquid-bubble-logo-v3.png" alt=""></span>
+      <span class="row-body">
+        <span class="row-label">Liquid Bubble for After Effects</span>
+        <span class="row-sub">Glass-like refraction on any shape</span>
+      </span>
+      <span class="row-end"><span class="badge">v1.6</span><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+
+    <!-- ZELLIGE -->
+    <a href="https://yllead.gumroad.com/l/ZELLIGEplugin" class="row zellige reveal" style="--i:4" target="_blank" rel="noopener">
+      <span class="row-icon"><span class="square"></span></span>
+      <span class="row-body">
+        <span class="row-label">Zellige for After Effects</span>
+        <span class="row-sub">Turn any footage into pixel-texture animation</span>
+      </span>
+      <span class="row-end"><span class="badge">v2.0</span><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+
+    <!-- SOCIALS -->
+    <div class="socials reveal" style="--i:5">
+      <a href="https://www.instagram.com/yllead.v/" class="pill" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.youtube.com/@Yllead" class="pill" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+    </div>
+
+  </nav>
+
+  <p class="foot reveal" style="--i:6">© 2026 Yllead</p>
+
+</main>
+
+<script>
+  // Logo intro: always plays once on load and stops on the final logo frame
+  // (no loop). Click it to replay. Only if the browser refuses to play at all
+  // do we jump to the last frame, so the logo is never missing.
+  const v = document.getElementById('intro');
+  const showEnd = () => { if (v.duration) v.currentTime = Math.max(0, v.duration - 0.05); };
+  const whenReady = fn => v.readyState >= 1 ? fn() : v.addEventListener('loadedmetadata', fn, { once: true });
+
+  v.play().catch(() => whenReady(showEnd));
+  v.addEventListener('click', () => { v.currentTime = 0; v.play().catch(() => {}); });
+  v.addEventListener('error', () => console.error('logo video failed to load:', v.currentSrc || v.src, v.error));
+</script>
 </body>
 </html>
